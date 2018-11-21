@@ -150,27 +150,30 @@ It means that a smaller count will be shown in an intenser color, which might be
 
 #### `weaving`
 
+| Property | Type | Description |
+| - | - | - |
+| shape | string | One of `square`, `hex`, and `tri` (default: `square`) |
+| random | boolean | default: false |
+
+The `weaving` operation implements the weaving technique to show multiple colors on a tile  where colors are displayed only on the patches that are assigned to each class. The `shape` property determines the shape of the patches, while the `random` property determines whether the patches will be assigned to classes randomly or regularly.
+
 #### `propline` and `hatching`
-
-#### `separate`
-
-#### `glyph`
 
 #### `dotdensity`
 
+#### `separate`
+
+The `separate` operation renders each of the `N` classes as a separate image and merges the images into one by putting them side-by-side. This technique is called *small multiples*.
+
 #### `time`
 
+Simliar to the `separate` operation, the `time` operation renders each of the `N` classes as a separate image. However, in this case, we separate the images *temporally* using animation, i.e., transiting one to another.
 
-| mixing | string |  |
-| shape | string |  |
-| size | string |  |
-| interval | string |  |
-| threshold | string |  |
-| sort | string |  |
-| colprop | string |  |
-| widthprop | string |  |
-| order | string |  |
-| glyphSpec | string |  |
+| Property | Type | Description |
+| - | - | - |
+| duration | number | The duration in which one image is displayed on the screen (default: 0.6) |
+
+#### `glyph`
 
 ### Type `GlyphSpec`
 
