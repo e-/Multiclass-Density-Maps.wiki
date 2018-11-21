@@ -104,10 +104,10 @@ A `ClassSpec` represents properties that are added to a data buffer to make it a
 
 | Property | Type | Description |
 | - | - | - |
-| type | string | The type of a scale. It must be one of `linear`, `log`, `sqrt` (square root), `cbrt` (cubic root), and `equidepth`. (default: `linear`) |
+| type | string | The type of a scale. One of `linear`, `log`, `sqrt` (square root), `cbrt` (cubic root), and `equidepth` (default: `linear`). An `equidepth` scale sorts and discretizes data values to `levels` bins with each bin having the same number of data values. Data values in the same bin are encoded with the same color. |
 | levels | number | The number of different bands for an `equidepth` scale (default: `4`)|
 
-An `equidepth` scale sorts and discretizes data values to `levels` bins with each bin having the same number of data values. Data values in the same bin are encoded with the same color.
+
 
 #### Type `Color`
 
@@ -115,4 +115,32 @@ A color is a string code such as `rgb(50, 30, 20)`, `rgba(50, 30, 20, 0.5)`, `#f
 
 ### Type `RebinSepc`
 
+| Property | Type | Description |
+| -| - | - |
+| type | string | (Optional) One of `none`, `square`, `rect`, `topojson`, and `voronoi` (default `none`). If the type is specified as `none` or not specified, prebinned pixels are used as they are without aggregation (i.e., pixel tiling). |
+| aggregation | string | (Optional) One of `max`, `mean`, `sum`, and `min` (default: `max`). `aggregation` determines how the prebinned pixels on the same tile will be aggregated into a single *aggregated count*. |
+| width | number | (Optional) The width of a tile if the `rect` rebinning is used |
+| height | number | (Optional) The height of a tile if the `rect` rebinning is used |
+| size | number | (Optional) If the `square` rebinning is used, the `size` property determines the width and height of a rectangular tile. If the `voronoi` tiling is used, it determines the number of randomly chosen voronoi centers. |
+| topojson | string | (Optional) A url to a topoJSON file if the `topojson` rebinning is used |
+| feature | string | (Optional) A feature of that will be used for the `topojson` tiling (a key in the `objects` property of a topoJSON file). |
+| stroke | [Color](#type-color) | (Optional) A color to represent the boundary of tiles (default: `transparent`).|
+
+Rebinning is optional, but for specific assembly operations, it is highly recommended. For example, if the `glyph` assembly is used (i.e., putting a miniature visualization on a rectangular tile), rebinning should be applied so that a glyph can be drawn with a proper width and height in an interpretable way. Otherwise, a glyph will be rendered in each pixel (i.e., the default rebinning operation), which will not only slow down the rendering stage but also result in an uninterpretable density map image.
+ 
+
 ### Type `AssemblySpec`
+
+| Property | Type | Description |
+| - | - | - |
+| mix | string |  |
+| mixing | string |  |
+| shape | string |  |
+| size | string |  |
+| interval | string |  |
+| threshold | string |  |
+| sort | string |  |
+| colprop | string |  |
+| widthprop | string |  |
+| order | string |  |
+| glyphSpec | string |  |
