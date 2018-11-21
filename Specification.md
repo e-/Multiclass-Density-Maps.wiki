@@ -4,7 +4,7 @@
 
 In our paper, we provided some shortened examples of MDM specifications.
 Those specifications will work, but we made an improved grammar for specifications with better readability.
-We will use the new one for the explanation but also provide some details on the old one.
+We will use the new one in this wiki, but our interpreter is compatible with the old one.
 
 ## Specification Example
 Here is a huge example of an MDM specification:
@@ -107,8 +107,6 @@ A `ClassSpec` represents properties that are added to a data buffer to make it a
 | type | string | The type of a scale. One of `linear`, `log`, `sqrt` (square root), `cbrt` (cubic root), and `equidepth` (default: `linear`). An `equidepth` scale sorts and discretizes data values to `levels` bins with each bin having the same number of data values. Data values in the same bin are encoded with the same color. |
 | levels | number | The number of different bands for an `equidepth` scale (default: `4`)|
 
-
-
 #### Type `Color`
 
 A color is a string code such as `rgb(50, 30, 20)`, `rgba(50, 30, 20, 0.5)`, `#ffffff`, or `blue`. We support human-readable color names for [d3's 10 categorical colors](http://bl.ocks.org/aaizemberg/78bd3dade9593896a59d), such as blue, orange, green, red, purple, brown, pink, gray, yellow, and skyblue.
@@ -126,14 +124,43 @@ A color is a string code such as `rgb(50, 30, 20)`, `rgba(50, 30, 20, 0.5)`, `#f
 | feature | string | (Optional) A feature of that will be used for the `topojson` tiling (a key in the `objects` property of a topoJSON file). |
 | stroke | [Color](#type-color) | (Optional) A color to represent the boundary of tiles (default: `transparent`).|
 
-Rebinning is optional, but for specific assembly operations, it is highly recommended. For example, if the `glyph` assembly is used (i.e., putting a miniature visualization on a rectangular tile), rebinning should be applied so that a glyph can be drawn with a proper width and height in an interpretable way. Otherwise, a glyph will be rendered in each pixel (i.e., the default rebinning operation), which will not only slow down the rendering stage but also result in an uninterpretable density map image.
+Rebinning is optional, but for some assembly operations, it is highly recommended. For example, if the `glyph` assembly is used (i.e., putting a miniature visualization on a rectangular tile), rebinning should be applied so that a glyph can be drawn with a proper width and height in an interpretable way. Otherwise, a glyph will be rendered in each pixel (i.e., the default rebinning operation), which will not only slow down the rendering stage but also result in an uninterpretable density map image.
  
 
 ### Type `AssemblySpec`
 
+The `AssemblySpec` specifies how *normalized counts* on the same tile are visualized. Note that the aggregated counts produced in the rebinning stage are normalized to `[0, 1]` using a specified scale. Let `N` and `M` be the number of classes and tiles, respectively. For each of the `M` tiles, we have `N` normalized counts (hereafter, *counts*). An assembly operation takes these `N` normalize counts on a tile as an input and visualizes it on the visualization space of the tile. The `type` property determines which assembly operation will be used.
+
 | Property | Type | Description |
 | - | - | - |
-| mix | string |  |
+| type | string | One of `mean`, `add`, `multiply`, `max`, `invmin`, `weaving`, `propline`, `hatching`, `separate`, `glyph`, `dotdensity`, and `time` (default: `mean`). |
+
+Each assembly operation provides different options as follows.
+
+#### `mean`, `add`, and `multiply`
+
+These three operations first map the `N` counts to `N` colors and the blends the colors in some ways.
+The `mean` operation computes the mean RGB code of the `N` output colors and paints the whole tile with the mean color.
+The `add` operation adds each of the `N` colors to the base color (i.e., `rgb(0, 0, 0)`). This can be seen as *additive blending*, producing a brighter color for larger counts. The last `multiply` operation multiplies each of the `N` colors to the base color (i.e., `rgb(255, 255, 255)). This can be seen as *multiplicative blending*, producing a darker color for larger counts.
+
+#### `max` and `invmin`
+
+The `invmin` and `max` operations choose only one color from `N` colors and paint the whole tile with the color. The `max` operation chooses the color with the maximum count, while the `invmin` operation uses the color with the minimum count. Note that the `invmin` operation inverts the color range of the scale. 
+It means that a smaller count will be shown in an intenser color, which might be effective in showing outliers. This is why we call it `invmin` not `min`.
+
+#### `weaving`
+
+#### `propline` and `hatching`
+
+#### `separate`
+
+#### `glyph`
+
+#### `dotdensity`
+
+#### `time`
+
+
 | mixing | string |  |
 | shape | string |  |
 | size | string |  |
@@ -144,3 +171,6 @@ Rebinning is optional, but for specific assembly operations, it is highly recomm
 | widthprop | string |  |
 | order | string |  |
 | glyphSpec | string |  |
+
+### Type `GlyphSpec`
+
